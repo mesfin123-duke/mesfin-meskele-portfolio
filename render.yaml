@@ -2,6 +2,6 @@ services:
   - type: web
     name: mesfin-meskele-portfolio
     runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
     autoDeploy: true
