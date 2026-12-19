@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="AI Machine Guardian industrial condition monitoring dashboard." />
+  <title>AI Machine Guardian | Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AI Machine Guardian home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>machine<span class="brand-accent">guardian</span></strong><small>INDUSTRIAL INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#machines"><span class="nav-icon">▤</span> Machines <span class="nav-count">03</span></a>
+        <a class="nav-link" href="#analytics"><span class="nav-icon">⌁</span> Analytics</a>
+        <a class="nav-link" href="#events"><span class="nav-icon">◷</span> Alerts & events <span class="alert-dot"></span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-head"><span class="live-pulse"></span> DEVICE NETWORK</div>
+          <strong id="network-status">Demo environment</strong>
+          <small>Live hardware connection not configured</small>
+        </div>
+        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+        <div class="profile">
+          <div class="avatar">MM</div>
+          <div><strong>Machine operator</strong><small>Administrator</small></div>
+          <span class="profile-more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-button" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right">
+          <div class="demo-pill"><span></span> SIMULATED DATA</div>
+          <button class="icon-button" id="refresh-btn" title="Refresh readings" aria-label="Refresh readings">↻</button>
+          <div class="top-date" id="clock">--:--:--</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">INDUSTRIAL CONDITION MONITORING</div>
+          <h1>Machine overview<span class="heading-period">.</span></h1>
+          <p>Monitor equipment health, operating conditions and emerging anomalies.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="button button-quiet" id="export-btn">↓ <span>Export report</span></button>
+          <button class="button button-primary" id="simulate-btn"><span class="button-dot"></span> Run simulation</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="System summary">
+        <article class="summary-card">
+          <div class="card-top"><span>REGISTERED MACHINES</span><span class="metric-icon">▤</span></div>
+          <div class="metric-value">03</div><div class="metric-foot"><span class="foot-neutral">Across 2 production areas</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>HEALTHY MACHINES</span><span class="metric-icon green">✓</span></div>
+          <div class="metric-value" id="healthy-count">02<span class="metric-total"> / 03</span></div><div class="metric-foot"><span class="status-dot green-dot"></span><span class="foot-positive">Operating normally</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>ACTIVE ALERTS</span><span class="metric-icon orange">!</span></div>
+          <div class="metric-value" id="alert-count">01</div><div class="metric-foot"><span class="foot-warning">Requires attention</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>AVERAGE HEALTH SCORE</span><span class="metric-icon blue">⌁</span></div>
+          <div class="metric-value" id="avg-health">87<span class="metric-unit">/100</span></div><div class="metric-foot"><span class="foot-positive">Across monitored assets</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="machines">
+        <article class="panel machine-panel">
+          <div class="panel-heading"><div><div class="eyebrow">ASSET MANAGEMENT</div><h2>Monitored machines</h2></div><button class="text-button" id="view-all">View all <span>→</span></button></div>
+          <div class="machine-list" id="machine-list">
+            <button class="machine-row selected" data-machine="motor" type="button">
+              <span class="machine-symbol">M</span><span class="machine-info"><strong>Induction Motor 01</strong><small>Production line A · MG-001</small></span><span class="machine-health"><strong>96</strong><small>HEALTH</small></span><span class="status-badge healthy">Healthy</span><span class="row-arrow">›</span>
+            </button>
+            <button class="machine-row" data-machine="pump" type="button">
+              <span class="machine-symbol pump-symbol">P</span><span class="machine-info"><strong>Centrifugal Pump 02</strong><small>Utilities · MG-002</small></span><span class="machine-health"><strong>91</strong><small>HEALTH</small></span><span class="status-badge healthy">Healthy</span><span class="row-arrow">›</span>
+            </button>
+            <button class="machine-row" data-machine="compressor" type="button">
+              <span class="machine-symbol compressor-symbol">C</span><span class="machine-info"><strong>Air Compressor 03</strong><small>Production line B · MG-003</small></span><span class="machine-health"><strong>74</strong><small>HEALTH</small></span><span class="status-badge warning">Warning</span><span class="row-arrow">›</span>
+            </button>
+          </div>
+          <div class="machine-detail" id="machine-detail">
+            <div><span class="detail-label">SELECTED ASSET</span><strong id="selected-machine">Induction Motor 01</strong></div>
+            <div><span class="detail-label">LAST TELEMETRY</span><strong id="last-telemetry">Just now</strong></div>
+            <div><span class="detail-label">DEVICE ID</span><strong class="mono" id="device-id">MG-001</strong></div>
+          </div>
+        </article>
+
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><div class="eyebrow">PREDICTIVE INSIGHT</div><h2>Machine health</h2></div><span class="subtle-tag">AI INDICATOR</span></div>
+          <div class="health-content">
+            <div class="health-gauge" id="health-gauge" style="--score:96"><div class="gauge-inner"><strong id="gauge-score">96</strong><span>/ 100</span></div></div>
+            <div class="health-copy"><span class="status-badge healthy" id="health-status">Healthy</span><h3 id="health-title">Good condition</h3><p id="health-description">No significant deviations detected in the latest sample.</p></div>
+          </div>
+          <div class="health-legend"><span><i class="legend-dot good"></i> Healthy 85–100</span><span><i class="legend-dot watch"></i> Warning 60–84</span><span><i class="legend-dot bad"></i> Critical 0–59</span></div>
+          <p class="disclaimer">Health score is a demonstration indicator, not a validated failure prediction.</p>
+        </article>
+      </section>
+
+      <section class="panel telemetry-panel" id="analytics">
+        <div class="panel-heading telemetry-heading"><div><div class="eyebrow">LIVE SENSOR TELEMETRY</div><h2>Operating parameters</h2><p>Selected machine · <span id="telemetry-machine">Induction Motor 01</span></p></div><div class="range-switch" role="group" aria-label="Chart time range"><button class="range-btn active" data-range="1H">1H</button><button class="range-btn" data-range="6H">6H</button><button class="range-btn" data-range="24H">24H</button></div></div>
+        <div class="sensor-grid">
+          <div class="sensor-card"><div class="sensor-label"><span>VIBRATION</span><span class="sensor-symbol">〰</span></div><div class="sensor-value" id="vibration">2.1 <small>mm/s</small></div><div class="sensor-state normal" id="vibration-state">Normal range</div></div>
+          <div class="sensor-card"><div class="sensor-label"><span>TEMPERATURE</span><span class="sensor-symbol">♨</span></div><div class="sensor-value" id="temperature">48.2 <small>°C</small></div><div class="sensor-state normal" id="temperature-state">Normal range</div></div>
+          <div class="sensor-card"><div class="sensor-label"><span>MOTOR CURRENT</span><span class="sensor-symbol">ϟ</span></div><div class="sensor-value" id="current">8.4 <small>A</small></div><div class="sensor-state normal" id="current-state">Normal range</div></div>
+          <div class="sensor-card"><div class="sensor-label"><span>ROTATIONAL SPEED</span><span class="sensor-symbol">⟳</span></div><div class="sensor-value" id="rpm">1,450 <small>RPM</small></div><div class="sensor-state normal" id="rpm-state">Normal range</div></div>
+        </div>
+        <div class="chart-wrap"><div class="chart-title"><div><strong>Vibration trend</strong><small>Overall vibration velocity · mm/s</small></div><span class="chart-live"><i></i> DEMO STREAM</span></div><div class="chart-container"><canvas id="vibration-chart" aria-label="Vibration trend chart" role="img"></canvas></div></div>
+      </section>
+
+      <section class="panel events-panel" id="events">
+        <div class="panel-heading"><div><div class="eyebrow">SYSTEM ACTIVITY</div><h2>Recent alerts & events</h2></div><button class="text-button" id="clear-events">Clear view <span>→</span></button></div>
+        <div class="event-table-wrap"><table><thead><tr><th>EVENT</th><th>MACHINE</th><th>TIME</th><th>SEVERITY</th><th>STATUS</th></tr></thead><tbody id="event-rows">
+          <tr><td><span class="event-marker warning-marker">!</span><span class="event-name">Elevated vibration detected</span></td><td>Air Compressor 03</td><td class="mono">14:32:08</td><td><span class="severity medium">Medium</span></td><td><span class="event-open">Open</span></td></tr>
+          <tr><td><span class="event-marker info-marker">i</span><span class="event-name">Telemetry received</span></td><td>Induction Motor 01</td><td class="mono">14:30:42</td><td><span class="severity low">Info</span></td><td><span class="event-closed">Resolved</span></td></tr>
+          <tr><td><span class="event-marker info-marker">i</span><span class="event-name">Device heartbeat successful</span></td><td>Centrifugal Pump 02</td><td class="mono">14:28:15</td><td><span class="severity low">Info</span></td><td><span class="event-closed">Normal</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <footer class="footer"><span>AI MACHINE GUARDIAN <span class="footer-sep">/</span> PROTOTYPE DASHBOARD</span><span>Demo interface · Hardware integration pending</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
