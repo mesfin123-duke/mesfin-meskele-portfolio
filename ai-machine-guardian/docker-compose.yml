@@ -1,0 +1,29 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/passwd:/mosquitto/config/passwd:ro
+      - mqtt_data:/mosquitto/data
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_PATH: /app/data/telemetry.db
+      MQTT_HOST: mosquitto
+      MQTT_PORT: 1883
+      MQTT_USERNAME: guardian_api
+      MQTT_PASSWORD: CHANGE_ME
+      INGEST_API_KEY: CHANGE_ME_LONG_RANDOM_SECRET
+    ports:
+      - "8000:8000"
+    volumes:
+      - guardian_data:/app/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+volumes:
+  mqtt_data:
+  guardian_data:
