@@ -20,3 +20,27 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
 @media(max-width:850px){.hero{min-height:auto;padding-top:85px;padding-bottom:70px}.portrait-stage{margin-top:55px}}
 @media(max-width:600px){.hero{padding-top:65px}.hero h1{letter-spacing:-.085em}.portrait-stage{margin-top:35px}.portrait-frame{border-radius:130px 130px 15px 15px}.portrait-frame img{border-radius:120px 120px 9px 9px}}
 @media(hover:none){.project-card:hover,.skill-card:hover{transform:none}}
+
+
+/* Case-study and profile content refinements */
+.hero-support{max-width:500px;margin:13px 0 0;color:#93a4b8;font-size:12px;line-height:1.85}
+.hero-support b{color:#e8eff7;font-weight:700}
+.project-card{min-height:100%;display:flex;flex-direction:column}
+.project-open{height:100%}
+.project-title-row h3{max-width:calc(100% - 45px);line-height:1.35}
+.project-card p{min-height:62px}
+.filter-bar{gap:10px}
+.filter{font-size:10px}
+.architecture-modal{width:min(720px,100%);max-height:min(86vh,900px);overflow-y:auto}
+.architecture-modal>p{max-width:620px}
+.architecture-heading{font-size:13px;letter-spacing:.04em;margin:27px 0 13px;color:var(--lime)}
+.architecture-list{display:grid;gap:9px}
+.architecture-step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px;background:#0b1523;border:1px solid var(--line);border-radius:8px}
+.architecture-step>span{font:10px var(--mono);color:var(--lime);padding-top:2px}
+.architecture-step b{font-size:11px;color:#eaf0f6}
+.architecture-step p{font-size:10px;line-height:1.75;margin:5px 0 0;color:var(--muted)}
+.architecture-flow{margin-top:16px;padding:16px;border-left:2px solid var(--cyan);background:#75e1e80b}
+.architecture-flow span{font:8px var(--mono);letter-spacing:.12em;color:var(--cyan)}
+.architecture-flow p{font-size:11px;line-height:1.8;color:#dce7ef;margin:8px 0 0}
+.modal-bottom button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--lime);font:9px var(--mono);cursor:pointer}
+@media(max-width:600px){.hero-support{font-size:11px}.project-card p{min-height:0}.architecture-modal{padding:30px 20px;max-height:88vh}.architecture-step{grid-template-columns:26px 1fr;padding:12px}}
