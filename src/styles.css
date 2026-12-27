@@ -57,7 +57,7 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
   background:
     linear-gradient(90deg,rgba(5,9,17,.96) 0%,rgba(5,9,17,.82) 43%,rgba(5,9,17,.40) 100%),
     linear-gradient(0deg,rgba(5,9,17,.65),rgba(5,9,17,.18)),
-    url('/Gemini_Generated_Image_f98087a0045f1055.jpeg') center 28% / cover no-repeat;
+    url('/portfolio-hero.jpg') center 28% / cover no-repeat;
 }
 .hero-copy{position:relative;z-index:2;max-width:760px}
 .hero h1{max-width:760px}
