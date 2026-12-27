@@ -78,3 +78,11 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
 .hero-foot{margin-top:72px;}
 @media(max-width:850px){.hero.section-wrap{min-height:740px;padding:75px 6vw 40px;background-position:35% center;background-image:linear-gradient(90deg,rgba(7,11,19,.30),rgba(7,11,19,.78)),url('/portfolio-hero.webp');}.hero-copy{width:min(570px,75vw);margin-left:auto;}}
 @media(max-width:600px){.hero.section-wrap{min-height:760px;padding:54px 6vw 35px;background-position:30% center;background-image:linear-gradient(90deg,rgba(7,11,19,.46),rgba(7,11,19,.84)),url('/portfolio-hero.webp');}.hero-copy{width:100%;margin:0;padding-top:15px;}.hero-foot{margin-top:45px;}}
+
+/* Founder ventures links in the engineering projects section */
+.venture-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 8px}
+.venture-links a{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border:1px solid rgba(80,145,230,.25);border-radius:14px;background:rgba(18,34,57,.52);text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.venture-links a:hover{border-color:rgba(45,145,255,.8);background:rgba(22,48,80,.72);transform:translateY(-3px)}
+.venture-links span{font-size:10px;letter-spacing:.13em;color:#72a9e8}
+.venture-links strong{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f2f6ff;font-size:15px;font-weight:600}
+@media(max-width:650px){.venture-links{grid-template-columns:1fr}}
