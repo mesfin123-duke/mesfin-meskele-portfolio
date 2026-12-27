@@ -100,3 +100,8 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
 .consulting-card h3{font-size:19px;margin:0 0 12px}
 .consulting-card p{color:var(--muted,#9aa8bc);font-size:14px;line-height:1.75;margin:0}
 @media(max-width:760px){.consulting-heading{grid-template-columns:1fr;gap:18px}.consulting-grid{grid-template-columns:1fr}.consulting-section{padding-top:78px;padding-bottom:78px}}
+
+.venture-zema{align-items:flex-start!important}
+.venture-logo{display:block;width:100%;max-width:210px;height:150px;object-fit:contain;object-position:left center;border-radius:8px;background:#05070b;margin:0 0 4px}
+.venture-zema strong{width:100%}
+@media(max-width:650px){.venture-logo{max-width:180px;height:132px}}
