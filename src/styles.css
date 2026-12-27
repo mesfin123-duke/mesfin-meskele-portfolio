@@ -86,3 +86,17 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
 .venture-links span{font-size:10px;letter-spacing:.13em;color:#72a9e8}
 .venture-links strong{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f2f6ff;font-size:15px;font-weight:600}
 @media(max-width:650px){.venture-links{grid-template-columns:1fr}}
+
+/* Startup consulting section */
+.consulting-section{padding-top:112px;padding-bottom:112px}
+.consulting-heading{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin:28px 0 38px}
+.consulting-heading h2{margin:0;font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.055em}
+.consulting-heading h2 em{font-style:normal;color:var(--accent,#4c9cff)}
+.consulting-heading>p{max-width:590px;color:var(--muted,#9aa8bc);line-height:1.85;margin:0}
+.consulting-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.consulting-card{height:100%;min-height:230px;position:relative;padding:28px;border:1px solid rgba(100,150,210,.2);border-radius:16px;background:rgba(15,29,49,.52)}
+.consulting-card>span{position:absolute;right:24px;top:23px;color:#6e9bd0;font-size:12px;letter-spacing:.12em}
+.consulting-card>svg{color:#65a8f4;margin-bottom:24px}
+.consulting-card h3{font-size:19px;margin:0 0 12px}
+.consulting-card p{color:var(--muted,#9aa8bc);font-size:14px;line-height:1.75;margin:0}
+@media(max-width:760px){.consulting-heading{grid-template-columns:1fr;gap:18px}.consulting-grid{grid-template-columns:1fr}.consulting-section{padding-top:78px;padding-bottom:78px}}
