@@ -44,3 +44,29 @@ body{background:radial-gradient(ellipse at 78% 8%,#16304455 0,transparent 34%),r
 .architecture-flow p{font-size:11px;line-height:1.8;color:#dce7ef;margin:8px 0 0}
 .modal-bottom button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--lime);font:9px var(--mono);cursor:pointer}
 @media(max-width:600px){.hero-support{font-size:11px}.project-card p{min-height:0}.architecture-modal{padding:30px 20px;max-height:88vh}.architecture-step{grid-template-columns:26px 1fr;padding:12px}}
+
+
+/* Portfolio hero background image */
+.hero{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-height:760px;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(5,9,17,.96) 0%,rgba(5,9,17,.82) 43%,rgba(5,9,17,.40) 100%),
+    linear-gradient(0deg,rgba(5,9,17,.65),rgba(5,9,17,.18)),
+    url('/Gemini_Generated_Image_f98087a0045f1055.jpeg') center 28% / cover no-repeat;
+}
+.hero-copy{position:relative;z-index:2;max-width:760px}
+.hero h1{max-width:760px}
+.hero .hero-foot{max-width:720px}
+.portrait-stage{display:none}
+@media(max-width:850px){
+  .hero{min-height:690px;padding-top:70px;padding-bottom:45px;background-position:58% center}
+  .hero-copy{max-width:100%}
+}
+@media(max-width:600px){
+  .hero{min-height:680px;padding-top:65px;background-position:62% center}
+}
